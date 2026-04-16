@@ -1,0 +1,59 @@
+🔹 What are Components in React?
+Building blocks of React apps
+Break UI into small, reusable pieces
+Help in managing large applications easily
+🔹 Types of Components
+Functional Components ✅ (modern, mostly used)
+Class Components (older)
+🔹 How Components Work
+Like JavaScript functions
+Return UI (JSX)
+function Greeting() {
+  return <h1>Hello</h1>;
+}
+
+👉 Used as:
+
+<Greeting />
+🔹 JSX (Important)
+Syntax like HTML inside JS
+Used to describe UI
+Allows embedding JS using {}
+<h1>Hello {name}</h1>
+🔹 Key Rules
+⭐ 1. className instead of class
+class is reserved in JS
+Use className
+⭐ 2. Capital Letter for Components
+<Greeting /> ✅ → custom component
+<div> ❌ → HTML element
+⭐ 3. Self-closing Tags
+Must close tags
+<Greeting />
+⭐ 4. Wrap Multiple Elements
+
+❌ Wrong:
+
+return <h1>Hello</h1>
+<p>Hi</p>
+
+✅ Correct:
+
+return (
+  <>
+    <h1>Hello</h1>
+    <p>Hi</p>
+  </>
+);
+🔹 Fragments
+Used to wrap multiple elements
+Avoid extra <div>
+<>
+  <h1>Hello</h1>
+  <p>Hi</p>
+</>
+🔹 Why Components are Important
+♻️ Reusable
+🧩 Modular structure
+📈 Easy to scale
+🛠️ Easy to maintain
