@@ -1,0 +1,56 @@
+🔹 What are Refs in React?
+Used to get direct access to DOM elements
+Alternative to:
+getElementById()
+querySelector()
+No need for IDs or classes
+🔹 useRef Hook
+Used to create refs
+const refName = useRef(initialValue);
+
+👉 Usually:
+
+const inputRef = useRef(null);
+🔹 How to Use Refs
+⭐ 1. Create Ref
+const inputRef = useRef(null);
+⭐ 2. Attach to Element
+<input ref={inputRef} />
+⭐ 3. Access Value
+inputRef.current
+🔹 Example (Focus Input)
+function handleFocus() {
+  inputRef.current.focus();
+}
+
+👉 Click button → input gets focus
+
+🔹 Important Concept
+🔸 ref.current
+Holds actual DOM element
+Initially → null
+After render → element
+After unmount → back to null
+🔹 When to Use Refs
+Focus input field
+Scroll to element
+Access DOM directly
+Integrate with third-party libraries
+🔹 Best Practices
+✅ Do:
+Use for DOM access only
+Check before using:
+if (inputRef.current) {
+  inputRef.current.focus();
+}
+❌ Don’t:
+Use refs for state management
+Prefer useState for UI data
+🔹 Key Difference
+Feature	useState	useRef
+Causes re-render	✅ Yes	❌ No
+Stores UI data	✅ Yes	❌ No
+DOM access	❌ No	✅ Yes
+🔹 Final 2-Line Interview Answer
+
+👉 Refs in React are used to directly access DOM elements using the useRef hook. The ref object stores the element in its current property without causing re-renders.
