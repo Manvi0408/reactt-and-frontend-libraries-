@@ -1,0 +1,57 @@
+🔹 Imports & Exports in React
+Export → makes component usable in other files
+Import → brings component into another file
+Helps in reusability & modular code
+🔹 Default Export
+⭐ Key Points
+Used when file has one main component
+Only one default export per file
+Import without {}
+Can rename while importing
+🔸 Example
+export default function Cat() {
+  return <h2>Mr. Whiskers</h2>;
+}
+Import
+import Cat from "./Cat";
+🔹 Named Exports
+⭐ Key Points
+Used when file has multiple components/functions
+Can have multiple named exports
+Import using curly braces {}
+Name must match (or use as to rename)
+🔸 Example
+export function Cat() {
+  return <h2>Cat</h2>;
+}
+
+export function Dog() {
+  return <h2>Dog</h2>;
+}
+Import
+import { Cat, Dog } from "./Animals";
+🔹 Renaming (Important Trick)
+import { Cat as Kitty } from "./Animals";
+🔹 Mixed Exports (Both Together)
+File
+export default function Cat() {
+  return <h2>Cat</h2>;
+}
+
+export function Dog() {
+  return <h2>Dog</h2>;
+}
+Import
+import Cat, { Dog } from "./Animals";
+🔹 Key Differences
+Feature	Default Export	Named Export
+Number per file	Only 1	Multiple
+Import syntax	No {}	Uses {}
+Renaming	Easy	Use as
+Use case	Main component	Multiple utilities/components
+🔹 When to Use
+✅ Default → One main component (e.g., App, Navbar)
+✅ Named → Multiple components (e.g., Button, Card, Modal)
+🔹 Final 2-Line Interview Answer
+
+👉 Default export is used to export a single main component and is imported without curly braces, while named exports allow exporting multiple components and must be imported using curly braces.
