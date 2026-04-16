@@ -1,0 +1,65 @@
+🔹 What is State in React?
+State = data of a component
+Controls how UI looks & behaves
+It is dynamic (can change over time)
+
+👉 Examples:
+
+Input value
+Counter value
+API data
+🔹 Key Concept
+When state changes → UI re-renders automatically
+No page reload needed ⚡
+🔹 What is useState Hook?
+A hook used to add state in functional components
+Introduced in React 16.8
+🔹 Syntax
+const [state, setState] = useState(initialValue);
+👉 Breakdown:
+state → current value
+setState → function to update value
+initialValue → starting value
+🔹 Example (Counter)
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <h2>{count}</h2>
+      <button onClick={() => setCount(count + 1)}>+</button>
+    </>
+  );
+}
+🔹 Important Rules
+⭐ 1. State is Private
+Each component has its own state
+Same component → different instances → separate state
+⭐ 2. Must Call at Top Level
+
+❌ Wrong:
+
+if (true) {
+  useState(0);
+}
+
+✅ Correct:
+
+const [count, setCount] = useState(0);
+⭐ 3. Multiple States
+const [name, setName] = useState("");
+const [age, setAge] = useState(0);
+⭐ 4. Group Related State
+const [formData, setFormData] = useState({
+  name: "",
+  email: ""
+});
+🔹 Why State is Important
+Makes UI interactive
+Keeps UI in sync with data
+Enables dynamic behavior
+🔹 Final 2-Line Interview Answer
+
+👉 State is dynamic data that controls how a React component renders and behaves. The useState hook allows functional components to manage state and automatically update the UI when the state changes.
