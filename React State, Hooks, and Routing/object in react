@@ -1,0 +1,62 @@
+🔹 Updating Objects in State in React
+🔹 Key Rule (VERY IMPORTANT)
+
+👉 State is immutable
+
+❌ Don’t modify directly
+✅ Always create a new object
+🔹 ❌ Wrong Way (Direct Mutation)
+user.age = 25; // ❌
+Problem:
+React won’t re-render UI
+Because state wasn’t updated using setter
+🔹 ❌ Incomplete Update
+setUser({ age: 25 });
+Problem:
+Other fields (name, city) get deleted
+🔹 ✅ Correct Way (Using Spread Operator)
+setUser({
+  ...user,
+  age: 25
+});
+
+👉 Keeps old data + updates only needed field
+
+🔹 ✅ Best Practice (Updater Function)
+setUser((prevUser) => ({
+  ...prevUser,
+  age: 25
+}));
+Why best?
+Uses latest state
+Avoids bugs in async updates
+🔹 Updating Multiple Fields (Dynamic)
+const handleChange = (e) => {
+  const { name, value } = e.target;
+
+  setUser((prevUser) => ({
+    ...prevUser,
+    [name]: value
+  }));
+};
+
+👉 Works for:
+
+name
+age
+city
+🔹 Important Concept
+Spread Operator (...)
+Copies existing object
+Prevents data loss
+🔹 Flow
+
+👉 Change input → call setUser() → new object created → React re-renders UI
+
+🔹 Why This is Needed
+React compares old vs new state
+If same object → no update
+New object → UI updates
+🔹 Final 2-Line Interview Answer
+
+👉 In React, state is immutable, so objects should not be modified directly. Instead, we use the setter function with the spread operator to create a new object and update only the required properties.
