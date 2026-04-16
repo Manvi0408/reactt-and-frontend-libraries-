@@ -1,0 +1,66 @@
+🔹 1. What is DOM (Document Object Model)?
+The structure of your webpage in memory
+Browser converts HTML → DOM (tree of elements)
+
+👉 Example:
+
+<p id="text">Hello</p>
+
+Browser sees it as:
+
+element → p
+id → text
+content → Hello
+🔹 2. What is Direct DOM Manipulation (JavaScript)?
+
+👉 You manually change the DOM
+
+Example:
+document.getElementById("text").innerText = "Hi";
+What happens:
+JS directly updates real DOM
+Browser re-renders UI
+❌ Problems
+Slow for large apps
+Many updates = performance issues
+Code becomes messy
+Hard to manage UI state
+🔹 3. What is Virtual DOM (in React)?
+
+👉 Virtual DOM = lightweight copy of real DOM
+
+🔸 How it works
+Initial UI → Virtual DOM created
+State changes
+New Virtual DOM created
+React compares old vs new (diffing)
+Updates only changed parts in real DOM
+🔹 Example (Concept)
+
+Instead of:
+
+document.getElementById("text").innerText = "Hi";
+
+In React:
+
+setText("Hi");
+
+👉 React decides:
+
+What changed
+Where to update
+🔹 Key Difference
+Feature	Direct DOM	Virtual DOM
+Control	Developer	React
+Updates	Manual	Automatic
+Performance	Slower	Faster
+Code	Messy (large apps)	Clean & scalable
+🔹 Real-Life Analogy
+Direct DOM = Editing a document line by line manually
+Virtual DOM =
+Make changes in draft
+Compare with original
+Update only changed lines
+🔹 One-line Interview Answer
+
+👉 Direct DOM manipulation means manually updating the UI using JavaScript, while Virtual DOM (used in React) optimizes this by updating only the changed parts efficiently.
