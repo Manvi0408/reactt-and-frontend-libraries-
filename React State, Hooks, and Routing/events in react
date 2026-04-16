@@ -1,0 +1,59 @@
+🔹 Events in React
+Used to handle user interactions (click, submit, keypress)
+Works using Synthetic Event System
+Ensures cross-browser consistency
+🔹 Synthetic Events
+Wrapper around native JS events
+Same behavior across all browsers
+Provides properties like:
+type
+target
+currentTarget
+🔹 Key Differences (JS vs React)
+Feature	JavaScript	React
+Event name	onclick	onClick (camelCase)
+Handler type	String	Function
+Execution	Direct	Function reference
+🔹 Basic Event Example
+Vanilla JS
+<button onclick="alert('Clicked')">Click</button>
+React
+function handleClick() {
+  console.log("Clicked");
+}
+
+<button onClick={handleClick}>Click</button>
+🔹 Important Rules
+⭐ 1. Use camelCase
+onClick, onSubmit, onChange
+⭐ 2. Pass function (not call it)
+onClick={handleClick}   // ✅
+onClick={handleClick()} // ❌
+⭐ 3. Event Object
+function handleClick(event) {
+  console.log(event);
+}
+🔹 Prevent Default Behavior
+function handleSubmit(e) {
+  e.preventDefault();
+}
+
+👉 Prevents page refresh in forms
+
+🔹 Stop Event Bubbling
+e.stopPropagation();
+🔹 Passing Data to Events
+<button onClick={() => handleDelete(1)}>
+  Delete
+</button>
+🔹 Naming Convention
+Use prefix handle
+handleClick
+handleSubmit
+🔹 Why React Events are Better
+✅ Consistent across browsers
+⚡ Optimized with Virtual DOM
+🧠 Cleaner & structured
+🔹 Final 2-Line Interview Answer
+
+👉 React uses a Synthetic Event system to handle user interactions in a consistent way across browsers. Event handlers are passed as functions using camelCase syntax like onClick and onSubmit.
