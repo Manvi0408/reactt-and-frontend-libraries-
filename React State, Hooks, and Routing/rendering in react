@@ -1,0 +1,45 @@
+🔹 What is Rendering in React?
+Rendering = process of displaying components on screen (UI)
+React takes JS + JSX + CSS → converts into UI
+🔹 3 Stages of Rendering
+⭐ 1. Trigger Stage
+Happens when state or props change
+React decides: “UI needs update”
+
+👉 Example:
+
+setCount(count + 1);
+⭐ 2. Render Stage
+React re-runs component function
+Creates/updates Virtual DOM
+Calculates what should change
+
+👉 No UI update yet ❌
+
+⭐ 3. Commit Stage
+React updates real DOM
+Only changed parts are updated
+UI finally updates on screen ✅
+🔹 Flow (Very Important)
+
+👉 State change → Trigger → Render → Commit → UI updates
+
+🔹 Role of Virtual DOM
+React uses Virtual DOM (copy of real DOM)
+Compares old vs new (diffing)
+Updates only necessary parts → ⚡ fast
+🔹 Example (Counter)
+Click button → Trigger
+React recalculates {count} → Render
+Updates <h1> → Commit
+🔹 Real-Life Analogy
+Trigger → You decide to cook
+Render → Prepare & cook food
+Commit → Serve food (visible result)
+🔹 Why Rendering is Fast
+Avoids full DOM updates
+Uses Virtual DOM optimization
+Updates only required elements
+🔹 Final 2-Line Interview Answer
+
+👉 Rendering in React is the process of updating the UI. It happens in three stages: trigger (state change), render (Virtual DOM update), and commit (actual DOM update).
