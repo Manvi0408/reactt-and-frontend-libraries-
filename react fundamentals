@@ -1,0 +1,29 @@
+🔹 Role of JS Libraries & Frameworks
+Provide pre-built code to simplify development
+Help in faster development and reduce effort
+Promote standard coding practices
+🔹 Libraries (e.g., jQuery, React)
+Focus on specific tasks (DOM, events, AJAX)
+More flexible → developer controls flow
+Example: jQuery simplified complex JS tasks
+React focuses mainly on UI (view layer)
+🔹 Frameworks (e.g., Angular, Next.js)
+Provide complete structure for applications
+Follow rules & conventions (opinionated)
+Handle routing, state, architecture, etc.
+🔹 Key Difference
+Library: You control the flow
+Framework: Framework controls the flow (inversion of control)
+🔹 Why Used in Industry
+🚀 Speeds up development
+🧩 Solves common problems (e.g., date/time handling)
+👥 Backed by large communities
+✅ Well-tested & reliable
+📈 Helps build scalable & maintainable apps
+🔹 jQuery Importance (Exam Point)
+Popular in early 2010s
+Simplified:
+DOM manipulation
+Event handling
+Animations & effects
+Had rich plugin ecosystem
