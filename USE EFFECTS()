@@ -1,0 +1,128 @@
+What is useEffect?
+
+useEffect is a React Hook that lets you run code after a component renders.
+
+Think of it as:
+
+"When the UI is shown (or updated), run this extra code."
+
+Example 1: Run Once When Component Loads
+import { useEffect } from "react";
+
+function App() {
+  useEffect(() => {
+    console.log("Component mounted");
+  }, []);
+
+  return <h1>Hello</h1>;
+}
+
+When the page loads:
+
+Hello
+Component mounted
+
+React first renders the UI, then runs the effect.
+
+Why Do We Need It?
+
+Some tasks are outside React's UI rendering:
+
+Fetching data from APIs
+Setting timers
+Accessing localStorage
+Adding event listeners
+Connecting to WebSockets
+Sending analytics events
+
+These are called side effects.
+
+Example 2: Fetch Data from an API
+useEffect(() => {
+  fetch("/users")
+    .then(res => res.json())
+    .then(data => console.log(data));
+}, []);
+
+Without useEffect, the API call would run every render.
+
+Dependency Array ([])
+Run Once
+useEffect(() => {
+  console.log("Runs once");
+}, []);
+
+Runs only when the component first mounts.
+
+Run When a Value Changes
+useEffect(() => {
+  console.log("Count changed");
+}, [count]);
+
+Runs whenever count changes.
+
+Run After Every Render
+useEffect(() => {
+  console.log("Every render");
+});
+
+Runs after every render.
+
+Cleanup Function
+
+Suppose you start a timer:
+
+useEffect(() => {
+  const id = setInterval(() => {
+    console.log("tick");
+  }, 1000);
+
+  return () => {
+    clearInterval(id);
+  };
+}, []);
+
+The function returned from useEffect is called cleanup.
+
+React runs it when:
+
+The component unmounts
+Before re-running the effect
+
+This prevents memory leaks.
+
+Connection to Re-render
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    console.log("Count changed:", count);
+  }, [count]);
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      {count}
+    </button>
+  );
+}
+
+Flow:
+
+Initial Render
+↓
+UI appears
+↓
+useEffect runs
+
+Click Button
+↓
+State changes
+↓
+Re-render
+↓
+UI updates
+↓
+useEffect runs again
+Interview Answer
+
+useEffect is a React Hook used to perform side effects in functional components. It runs after React renders the component and is commonly used for API calls, timers, subscriptions, event listeners, localStorage access, and other interactions with external systems. The dependency array controls when the effect runs, and a cleanup function can be returned to remove subscriptions or timers.
