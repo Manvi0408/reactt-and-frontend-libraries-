@@ -1,0 +1,116 @@
+What is a Hook?
+
+A Hook is a special React function that lets a functional component use React features such as:
+
+State (useState)
+Side effects (useEffect)
+Context (useContext)
+References (useRef)
+
+Before hooks, only class components could use state and lifecycle methods.
+
+Without Hooks
+
+A normal JavaScript function can't remember values between renders.
+
+function Counter() {
+  let count = 0;
+
+  function increment() {
+    count++;
+    console.log(count);
+  }
+
+  return <button onClick={increment}>+</button>;
+}
+
+Every time React re-renders the component:
+
+count = 0
+
+The value is lost.
+
+With useState Hook
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      {count}
+    </button>
+  );
+}
+
+Here:
+
+const [count, setCount] = useState(0);
+
+means:
+
+count = current state value
+setCount = function to update it
+0 = initial value
+
+React remembers count even after re-renders.
+
+Why is it called a Hook?
+
+Think of it as "hooking into" React's internal features.
+
+useState()    // Hook into state management
+useEffect()   // Hook into lifecycle/events
+useRef()      // Hook into persistent references
+
+The names start with use because they are hooks.
+
+Example: useEffect
+useEffect(() => {
+  console.log("Component rendered");
+}, []);
+
+This lets you run code after rendering.
+
+It's similar to lifecycle methods in class components.
+
+The Most Common Hooks
+Hook	Purpose
+useState	Store state
+useEffect	Run side effects
+useRef	Store mutable values/references
+useContext	Access shared data
+useMemo	Cache expensive calculations
+useCallback	Cache functions
+Now the "same order" thing makes sense
+
+React sees:
+
+function App() {
+  const [count, setCount] = useState(0);   // Hook #1
+  const [name, setName] = useState("");    // Hook #2
+}
+
+Internally:
+
+Hook #1 → count
+Hook #2 → name
+
+Next render, React expects:
+
+Hook #1 → count
+Hook #2 → name
+
+again.
+
+If you do:
+
+if (count > 0) {
+  useState(""); // Sometimes exists, sometimes doesn't
+}
+
+React gets confused because Hook #2 may suddenly appear or disappear.
+
+That's why hooks must always be called in the same order.
+
+One-line interview definition
+
+Hooks are special React functions that allow functional components to use React features like state, lifecycle behavior, context, and refs without writing class components. The most commonly used hooks are useState and useEffect.
