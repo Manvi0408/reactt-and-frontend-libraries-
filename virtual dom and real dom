@@ -1,0 +1,57 @@
+Real DOM Approach
+
+When you manipulate the DOM directly:
+
+document.getElementById("name").textContent = "Bob";
+
+the browser immediately updates the real DOM and may need to recalculate layout and repaint parts of the page.
+
+If many changes happen one after another:
+
+element1.textContent = "A";
+element2.textContent = "B";
+element3.textContent = "C";
+
+the browser may perform multiple expensive DOM operations.
+
+Virtual DOM Approach
+
+The framework first updates a virtual copy of the DOM in memory:
+
+Old Virtual DOM
+      ↓
+State Change
+      ↓
+New Virtual DOM
+
+Then it compares the old and new virtual DOM trees (diffing).
+
+Example:
+
+Old Virtual DOM
+
+<p>Name: Alice</p>
+<p>Age: 25</p>
+
+New Virtual DOM
+
+<p>Name: Bob</p>
+<p>Age: 25</p>
+
+The framework notices that only "Alice" changed to "Bob".
+
+Instead of rebuilding the whole page, it updates only that specific text node in the real DOM.
+
+Important Correction
+
+❌ Not true: "In Real DOM everything is changed."
+
+✅ Correct: In direct DOM manipulation, only what your code changes is updated. However, frequent DOM updates can be expensive because each update may trigger browser rendering work.
+
+❌ Not true: "Virtual DOM changes only the virtual copy."
+
+✅ Correct: The Virtual DOM first updates the virtual copy, then computes the minimum required changes and finally updates the real DOM.
+
+Simple Interview Answer
+
+The Virtual DOM is a lightweight copy of the real DOM. When data changes, the framework updates the Virtual DOM, compares it with the previous version, and applies only the necessary changes to the real DOM. This reduces expensive DOM operations and improves performance, especially when there are many UI updates.
