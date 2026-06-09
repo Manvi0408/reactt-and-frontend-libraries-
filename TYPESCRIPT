@@ -1,0 +1,152 @@
+First: What is TypeScript?
+
+TypeScript is not a framework and not a library.
+
+It is a programming language created by Microsoft.
+
+Think of it as:
+
+JavaScript + Type Checking = TypeScript
+
+TypeScript code is eventually converted (compiled) into normal JavaScript that browsers can run.
+
+What Problem Does TypeScript Solve?
+
+JavaScript is dynamically typed.
+
+This means variables can change types at runtime.
+
+let age = 25;
+
+age = "twenty five";
+
+JavaScript says:
+
+Okay 👍
+
+No error.
+
+But this can create bugs.
+
+
+A Better Analogy
+
+Think of TypeScript as:
+
+JavaScript = writing English
+TypeScript = writing English with grammar checking turned on
+
+You are still writing basically the same language, but you get warnings before mistakes become problems.
+
+Yes. TypeScript was created because JavaScript became too hard to manage in large applications.
+
+When was it created?
+
+TypeScript was publicly released by Microsoft on October 1, 2012. It was designed by Anders Hejlsberg, who also created C#.
+
+Why wasn't JavaScript enough?
+
+Back in the early days, JavaScript was mainly used for small scripts:
+
+showPopup();
+validateForm();
+
+A few hundred lines of code.
+
+But around 2010–2012, companies started building huge web applications:
+
+Gmail
+Office Web Apps
+Maps
+Dashboards
+Enterprise software
+
+These apps had tens or hundreds of thousands of lines of JavaScript.
+
+The problem:
+
+function getUser(id) {
+  ...
+}
+
+getUser("abc"); // mistake
+
+JavaScript wouldn't complain.
+
+You often discovered bugs only when users encountered them.
+
+Microsoft teams building large web apps were running into these issues repeatedly, so they wanted:
+
+Better error checking
+Better autocomplete
+Better refactoring tools
+More confidence when changing code
+
+without abandoning JavaScript.
+
+Why not create a completely new language?
+
+Because JavaScript already ran in every browser.
+
+If Microsoft created a brand-new language:
+
+New Language
+↓
+Browser doesn't understand it
+↓
+Nobody uses it
+
+Instead, they created:
+
+TypeScript
+↓
+Compiles to JavaScript
+↓
+Works in every browser
+
+This was the key idea.
+
+The Main Problem It Solves
+
+Imagine this React code:
+
+const user = {
+  name: "John",
+  age: 25
+};
+
+console.log(user.agge);
+
+Typo:
+
+agge ❌
+age  ✅
+
+JavaScript:
+
+undefined
+
+No warning.
+
+TypeScript:
+
+Property 'agge' does not exist.
+
+Error immediately while coding.
+
+The Simplest Way to Think About It
+
+If JavaScript is:
+
+Writing code with no spell checker
+
+TypeScript is:
+
+Writing code with an intelligent spell checker
+that understands your code
+
+It doesn't change what your app can do.
+
+It helps you make fewer mistakes while building it.
+
+That's why today most large React codebases use TypeScript. Small projects can do fine with JavaScript, but as the codebase grows, TypeScript becomes increasingly valuable.
