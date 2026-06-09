@@ -1,0 +1,29 @@
+Props
+Passed from a parent component to a child component.
+Read-only (immutable inside the receiving component).
+Used to pass data and callbacks.
+function User(props) {
+  return <h1>{props.name}</h1>;
+}
+State
+Managed within a component.
+Can change over time.
+Updating state causes a re-render.
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return <button onClick={() => setCount(count + 1)}>
+    {count}
+  </button>;
+}
+Can Props Change Inside a Component?
+
+No. A component cannot modify its own props.
+
+❌ Wrong:
+
+props.name = "John";
+
+✅ Correct:
+
+The parent changes the prop value and passes a new prop to the child.
