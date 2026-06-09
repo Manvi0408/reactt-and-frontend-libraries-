@@ -1,0 +1,48 @@
+Controlled Component
+
+React controls the form value through state.
+
+const [name, setName] = useState("");
+
+<input
+  value={name}
+  onChange={(e) => setName(e.target.value)}
+/>
+Characteristics
+Single source of truth = React state
+Easier validation
+Easier conditional UI updates
+Uncontrolled Component
+
+The DOM manages the value.
+
+const inputRef = useRef();
+
+<input ref={inputRef} />
+
+Access value:
+
+inputRef.current.value
+Characteristics
+Less React code
+Better for simple forms
+Useful when integrating with non-React libraries
+Comparison
+Controlled	Uncontrolled
+React manages value	DOM manages value
+More control	Less control
+Easier validation	Simpler setup
+More re-renders	Fewer re-renders
+When to Use
+
+Controlled
+
+Validation
+Dynamic forms
+Real-time UI updates
+
+Uncontrolled
+
+Simple forms
+File inputs
+Third-party integrations
